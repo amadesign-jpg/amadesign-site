@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HealthStory case study · Armanush Torosyan</title>
+<meta name="description" content="HealthStory: an AI health-record companion where every lab result is checked against the original before it's saved. Research, spec, design system, prototype, accessibility and a Make + Claude automation.">
+<link rel="canonical" href="https://amadesign.site/healthstory">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://amadesign.site/healthstory">
+<meta property="og:title" content="HealthStory · AI product design case study">
+<meta property="og:description" content="Lab reports from two countries in one timeline, where AI extracts and translates and nothing is saved until you confirm it.">
+<meta property="og:image" content="https://amadesign.site/healthstory/img/og-healthstory.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html">Armanush Torosyan <small>Product Designer</small></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html#work" aria-current="page">Work</a>
+      <a href="about.html">About</a>
+      <a href="Armanush_Torosyan_Product_Designer_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="cs-cover ripple-stage" data-ripple aria-labelledby="cs-h">
+    <div class="wrap">
+      <a class="back" href="index.html#work">Back to work</a>
+      <h1 id="cs-h">HealthStory</h1>
+      <p class="lede">Lab reports from two countries in one timeline, where AI extracts and translates, and nothing is saved until you check it against the original.</p>
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Product designer, solo: research, spec, design system, prototype, automation</dd></div>
+        <div><dt>Context</dt><dd>ACA AI &amp; Product Design course, 2026</dd></div>
+        <div><dt>Platform</dt><dd>Responsive web app, English-first, for U.S. users</dd></div>
+        <div><dt>Status</dt><dd>Interactive prototype with synthetic data; working Make + Claude automation</dd></div>
+        <div><dt>Links</dt><dd><a href="https://healthstory-4gh.pages.dev/" target="_blank" rel="noopener">Try the prototype</a></dd></div>
+      </dl>
+    </div>
+    <button class="motion-toggle" type="button" aria-pressed="false" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="3" height="10" fill="currentColor"/><rect x="7" y="1" width="3" height="10" fill="currentColor"/></svg><span>Pause motion</span></button>
+  </section>
+
+  <div class="wrap">
+    <figure class="shot cs-hero-shot" style="margin-top:0">
+      <button class="mat" type="button" data-full="healthstory/img/welcome-2400.webp" aria-label="Enlarge the HealthStory welcome screen">
+        <img src="healthstory/img/welcome-1200.webp" srcset="healthstory/img/welcome-1200.webp 1200w, healthstory/img/welcome-2400.webp 2400w" sizes="(min-width: 1360px) 1248px, 92vw" width="1200" height="750" alt="HealthStory welcome screen: “Your health record, checked by you.” over calm water rings, with a Pause motion control.">
+      </button>
+      <figcaption><b>Welcome</b><span>The water rings are one of only two ambient animations in the product, each with a Pause motion control.</span></figcaption>
+    </figure>
+
+    <section aria-labelledby="tldr-h">
+      <h2 id="tldr-h" class="sr">In 60 seconds</h2>
+      <div class="tldr">
+        <div><h3>Problem</h3><p>Health records are scattered across providers, countries and languages, and hard to find before a new doctor's visit.</p></div>
+        <div><h3>What I designed</h3><p>A record-first web app: AI reads and translates a lab report, you check each result against the original, and only confirmed results join your timeline.</p></div>
+        <div><h3>Key decision</h3><p>No “confirm all.” Every result is confirmed on its own, and the original, the AI translation and your corrections stay separate.</p></div>
+        <div><h3>Evidence so far</h3><p>Desk research and a live competitor test; measured accessibility checks. No participants yet: the usability test is planned.</p></div>
+      </div>
+    </section>
+
+    <!-- 01 -->
+    <section class="chapter" aria-labelledby="c1">
+      <div class="ch-head">
+        <span class="ch-num">01 · Where it started</span>
+        <h2 id="c1">A personal problem, treated as a hypothesis</h2>
+        <div class="prose">
+          <p>I live in the U.S. and also see doctors in Armenia. My friends, relatives and I bring back reports in Armenian or Russian that have to be found, translated and organized before a visit to a U.S. doctor.</p>
+          <p>That experience gave me a starting point, not proof. My intent document labels every claim as a fact, an assumption or a decision, and states plainly that no user research had been done yet and the problem wasn't validated.</p>
+          <p class="muted">Primary user: U.S. adults managing an ongoing health condition, especially with records from several providers, countries or languages.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="chapter" aria-labelledby="c2">
+      <div class="ch-head">
+        <span class="ch-num">02 · Research</span>
+        <h2 id="c2">What competitors already do, and where a gap might be</h2>
+        <div class="prose">
+          <p>I ran the same research brief through Claude and ChatGPT independently, then checked their conflicts against external evidence. I audited four products on 14 criteria and tested one of them myself.</p>
+        </div>
+      </div>
+      <div class="ch-body">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Product</th><th>What it already covers</th><th>What I took from it</th></tr></thead>
+            <tbody>
+              <tr><td><b>Guava</b></td><td>Record consolidation from PDFs, images and portals; search; an AI assistant; source-marked correction</td><td>Consolidation and search are expected. Source checking is parity, not differentiation</td></tr>
+              <tr><td><b>Health in ChatGPT</b></td><td>Conversations over connected health records</td><td>A chat answer isn't a durable, user-verified record. HealthStory stays record-first</td></tr>
+              <tr><td><b>MyLabcorp</b></td><td>Structured results from one lab network</td><td>Outside documents are where the gap is</td></tr>
+              <tr><td><b>Google Translate</b></td><td>Document translation, as an indirect substitute (a planned fourth competitor failed every evidence check)</td><td>Translation alone keeps no link to a record or the original</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ch-head" style="margin-top:clamp(40px,5vw,64px)">
+          <span class="ch-num">Live test of Guava</span>
+          <div class="prose" style="grid-column:2">
+            <p>On the free plan, with a synthetic lab report of 10 known values, I evaluated 16 screens against Nielsen's heuristics. Upload feedback was clear, but after 38 minutes no screen showed whether extraction had run. The confusion led me to upload again, which created a duplicate record. Three heuristics scored severity 3 of 4.</p>
+            <p>That finding became a rule for HealthStory: every long process shows its stages and ends in a clear result, and one status value drives every screen.</p>
+            <p class="muted">I also verified 20 user reviews on their original sites. 9 more reviews the AI tools had logged couldn't be confirmed, so I excluded them. The research supports one narrow pattern (people value consolidating records across providers) and does not show unmet demand for HealthStory. No audited product kept an original document and its English translation together in one record; that's a search result, not proof of absence.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="chapter" aria-labelledby="c3">
+      <div class="ch-head">
+        <span class="ch-num">03 · Defining the product</span>
+        <h2 id="c3">A written system that people and AI could both build from</h2>
+        <div class="prose">
+          <p>Before any screen, I wrote the product down as a set of linked documents in Notion, the source of truth. Each one has a single job, and each change is versioned and dated.</p>
+        </div>
+      </div>
+      <div class="ch-body">
+        <ul class="docs">
+          <li><code>intent.md</code><p>Why and for whom. Problem, outcomes, constraints, every claim labeled fact, assumption, decision or later.</p></li>
+          <li><code>research.md</code><p>Competitor audit, the live Guava test, verified reviews, and what stays a hypothesis.</p></li>
+          <li><code>SPEC.md</code><p>What the prototype builds and when it's done: 7 screens and 19 acceptance criteria.</p></li>
+          <li><code>PLAN.md</code><p>Build order, 20 recorded decisions, and the riskiest step first: proving the Armenian PDF text layer works.</p></li>
+          <li><code>flow.md</code><p>How a user moves through every screen, branch and state, with 11 open gaps listed for approval.</p></li>
+          <li><code>DESIGN.md</code><p>Tokens in three layers (primitive, semantic, component) and every component state.</p></li>
+          <li><code>rules.md</code><p>10 design rules, each with the feedback that created it and a pass test.</p></li>
+          <li><code>automation.md</code><p>The Make + Claude explanation pipeline, its safety checks and test runs.</p></li>
+        </ul>
+        <div class="ch-head" style="margin-top:clamp(40px,5vw,64px)">
+          <span class="ch-num">Scope</span>
+          <div class="prose" style="grid-column:2">
+            <p><b>Record-first, not chat-first.</b> HealthStory turns documents into a user-verified, source-linked timeline. The AI Health Assistant helps you understand and find that record, and its answers never become part of it.</p>
+            <p class="muted">In the prototype: lab reports in English and Armenian, the core journey, document versions, corrections, a simple assistant and a fixed critical-value message. Later: prescriptions and other reports, medication features, photo scans, accounts, more languages.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="chapter" aria-labelledby="c4">
+      <div class="ch-head">
+        <span class="ch-num">04 · Core journey</span>
+        <h2 id="c4">From a printout to a result you can find again</h2>
+        <div class="prose"><p>The scenario: a new U.S. doctor, and lab reports from two countries.</p></div>
+      </div>
+      <div class="ch-body">
+        <ol class="flow">
+          <li><b>Add a report</b><span>Choose a test PDF and confirm it's synthetic. Nothing is sent until the marker check passes.</span></li>
+          <li><b>AI reads and translates</b><span>Stages are shown one by one and end in “Ready for your review.”</span></li>
+          <li><b>You check each result</b><span>The original sits beside the extracted results. Edit, undo, confirm, row by row.</span></li>
+          <li><b>Your timeline</b><span>Only confirmed results are saved, with the original and the translation in one record.</span></li>
+          <li><b>Find it later</b><span>Test history and the AI Health Assistant use confirmed results only.</span></li>
+        </ol>
+        <div class="pair" style="margin-top:clamp(40px,5vw,64px)">
+          <figure class="shot">
+            <button class="mat" type="button" data-full="healthstory/img/processing-2400.webp" aria-label="Enlarge: processing stages">
+              <img src="healthstory/img/processing-1200.webp" width="1200" height="750" alt="Add a lab report: a stage list (synthetic marker, reading text, finding results, creating the English AI translation, checking it) beside a floating document stack." loading="lazy">
+            </button>
+            <figcaption><b>Processing you can follow</b>Each stage gets a check; the document stack changes once per stage.</figcaption>
+          </figure>
+          <figure class="shot">
+            <button class="mat" type="button" data-full="healthstory/img/timeline-2400.webp" aria-label="Enlarge: timeline">
+              <img src="healthstory/img/timeline-1200.webp" width="1200" height="750" alt="Timeline: one record from Sevanik Test Laboratory, translated from Armenian, with five result tiles and the label “AI translation, not professionally verified.”" loading="lazy">
+            </button>
+            <figcaption><b>Timeline</b>One record per document. The translation status stays visible.</figcaption>
+          </figure>
+        </div>
+        <figure class="shot">
+          <button class="mat" type="button" data-full="healthstory/img/review-flagged-2400.webp" aria-label="Enlarge: review screen">
+            <img src="healthstory/img/review-flagged-1200.webp" srcset="healthstory/img/review-flagged-1200.webp 1200w, healthstory/img/review-flagged-2400.webp 2400w" sizes="(min-width: 1360px) 1248px, 92vw" width="1200" height="750" alt="Review screen: the Armenian original on the left, extracted results on the right. TSH is selected and its source row is highlighted. Free T4 shows “Please check this value. This unit isn't expected for this test.” Save to timeline is locked: 0 of 5 confirmed." loading="lazy">
+          </button>
+          <figcaption><b>Review, the screen the product is built around</b><span>Selecting a result highlights its row in the original. Save stays locked until every result is confirmed.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="chapter" aria-labelledby="c5">
+      <div class="ch-head">
+        <span class="ch-num">05 · Designing for trust</span>
+        <h2 id="c5">Decisions, and what each one costs</h2>
+      </div>
+      <div class="ch-body">
+        <ul class="decisions">
+          <li><h3>No “confirm all”</h3><div><p>Every result needs its own confirmation, flagged or not. A warning is a prompt to check, and an unflagged value may still be wrong.</p><p>Cost: slower review. The usability test is set up to measure that effort.</p></div></li>
+          <li><h3>One record, three layers</h3><div><p>The original never changes, the AI translation is never overwritten, and your corrections are stored separately and can be undone.</p><p>Cost: more states to design (confirmed, edited, corrected) and labels to keep consistent.</p></div></li>
+          <li><h3>Lab status as printed, never green</h3><div><p>Status is the lab's own wording in a flat tag: grey in range, amber outside, red only for “Critical.” The AI never judges a result.</p><p>Cost: less reassuring than a green check, on purpose.</p></div></li>
+          <li><h3>Honest labels</h3><div><p>“AI translation · Not professionally verified” and “5 of 5 lab results confirmed by you · Other text not verified.” Confirming results never implies the whole translation was checked.</p></div></li>
+          <li><h3>An assistant with limits</h3><div><p>It answers from confirmed records and a small curated library, shows your value beside general education, and says what it can't determine. It never diagnoses or changes medication. In the prototype it's scripted and labeled that way.</p></div></li>
+        </ul>
+        <div class="pair" style="margin-top:clamp(40px,5vw,64px)">
+          <figure class="shot">
+            <button class="mat" type="button" data-full="healthstory/img/review-translation-2400.webp" aria-label="Enlarge: translation view">
+              <img src="healthstory/img/review-translation-1200.webp" width="1200" height="750" alt="Review with the English AI translation view, labeled “AI translation · Not professionally verified,” with a warning that results and translation come from the same AI output." loading="lazy">
+            </button>
+            <figcaption><b>Translation view</b>A match between translation and results doesn't prove either is right, and the screen says so.</figcaption>
+          </figure>
+          <figure class="shot">
+            <button class="mat" type="button" data-full="healthstory/img/assistant-2400.webp" aria-label="Enlarge: assistant answer">
+              <img src="healthstory/img/assistant-1200.webp" width="1200" height="750" alt="AI Health Assistant answering “Is my TSH bad?” with the confirmed value, lab range and source link, placeholder general education, and the fixed line “HealthStory can't tell you what this result means for you. Your clinician can.”" loading="lazy">
+            </button>
+            <figcaption><b>“Is my TSH bad?”</b>The confirmed value and source, general education, a fixed limit, and “Save this question for my doctor.”</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="chapter" aria-labelledby="c6">
+      <div class="ch-head">
+        <span class="ch-num">06 · Designing for AI mistakes</span>
+        <h2 id="c6">Four planted errors, two of them silent</h2>
+        <div class="prose">
+          <p>A review screen is only useful if people catch mistakes. So the test documents' saved AI outputs carry four deliberate errors. Two trigger a validation warning; two trigger nothing and can only be caught by comparing with the original.</p>
+        </div>
+      </div>
+      <div class="ch-body">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Error</th><th>Report</th><th>Type</th><th>What the participant has to notice</th></tr></thead>
+            <tbody>
+              <tr><td><b>Misplaced decimal</b></td><td>English</td><td>Flagged</td><td>Hemoglobin 1.38 instead of 13.8; the lab flag contradicts the value</td></tr>
+              <tr><td><b>Wrong unit</b></td><td>Armenian</td><td>Flagged</td><td>Free T4 in nmol/L, a unit not allowed for that test</td></tr>
+              <tr><td><b>Mistranslated test name</b></td><td>Armenian</td><td>Silent</td><td>Total cholesterol translated as LDL cholesterol</td></tr>
+              <tr><td><b>Wrong reference range</b></td><td>English</td><td>Silent</td><td>TSH range 0.40–5.40 instead of 0.40–4.50</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="pair" style="margin-top:clamp(40px,5vw,64px)">
+          <figure class="shot">
+            <button class="mat" type="button" data-full="healthstory/img/review-corrected-2400.webp" aria-label="Enlarge: corrected unit">
+              <img src="healthstory/img/review-corrected-1200.webp" width="1200" height="750" alt="Free T4 corrected from nmol/L to pmol/L: “Corrected by you,” with the AI text and time still visible and an Undo correction link." loading="lazy">
+            </button>
+            <figcaption><b>A flagged error, corrected</b>The AI's value stays visible beside the correction.</figcaption>
+          </figure>
+          <figure class="shot">
+            <button class="mat" type="button" data-full="healthstory/img/review-confirmed-2400.webp" aria-label="Enlarge: all results confirmed">
+              <img src="healthstory/img/review-confirmed-1200.webp" width="1200" height="750" alt="All five results confirmed, including the test name corrected to Total cholesterol. The note reads “All lab results confirmed. Other translated text stays not verified.”" loading="lazy">
+            </button>
+            <figcaption><b>A silent error, caught</b>The test name fixed against the original; Save unlocks only now.</figcaption>
+          </figure>
+        </div>
+        <div class="prose" style="margin-top:32px;grid-column:auto">
+          <p class="muted">Planned measures: detection reported separately for flagged and silent errors, plus whether people understand that no warning doesn't mean correct. The proposed overall target is 75% of errors detected. These are targets for a test that hasn't run yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="chapter" aria-labelledby="c7">
+      <div class="ch-head">
+        <span class="ch-num">07 · Design system and iteration</span>
+        <h2 id="c7">“Facts are solid. AI glows.”</h2>
+        <div class="prose">
+          <p>Content from your document or confirmed by you sits on crisp white surfaces. AI-generated content carries a soft periwinkle treatment until you confirm it. Every value comes from a token, so the same meaning looks the same on every screen.</p>
+          <p class="muted">Type: Plus Jakarta Sans for the interface, IBM Plex Mono for verbatim document text, Noto Sans Armenian for Armenian. Motion only explains change, except the welcome water and the assistant's dot sphere, which pause on request and stay still under reduced motion.</p>
+        </div>
+      </div>
+      <div class="ch-body">
+        <ol class="timeline">
+          <li><time>Nov 6</time><span>First interactive prototype of the full journey</span></li>
+          <li><time>Nov 12</time><span>Migrated to the token system. Values outside DESIGN.md went from 32 colors, 7 font sizes and 67 spacings to zero</span></li>
+          <li><time>Nov 17</time><span>New visual direction approved, “Calm &amp; Immersive”: light and bold display type, glass navigation, water hero</span></li>
+          <li><time>Nov 18</time><span>Remaining screens matched to the approved canvas</span></li>
+          <li><time>Nov 19</time><span>Measured accessibility audit; six issues fixed</span></li>
+          <li><time>Nov 21</time><span>Responsive fixes for phones and tablets</span></li>
+        </ol>
+        <figure class="shot">
+          <button class="mat" type="button" data-full="healthstory/img/how-it-works-2400.webp" aria-label="Enlarge: how it works">
+            <img src="healthstory/img/how-it-works-1200.webp" srcset="healthstory/img/how-it-works-1200.webp 1200w, healthstory/img/how-it-works-2400.webp 2400w" sizes="(min-width: 1360px) 1248px, 92vw" width="1200" height="750" alt="How HealthStory handles a report: five discs on a wave path, from your original document to AI reads and translates, you check each result, your timeline, and the AI Health Assistant, each with its provenance badge." loading="lazy">
+          </button>
+          <figcaption><b>How it works, on the welcome screen</b><span>Each step carries the same provenance badge it has in the product.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="chapter" aria-labelledby="c8">
+      <div class="ch-head">
+        <span class="ch-num">08 · Responsive and accessible</span>
+        <h2 id="c8">Measured, not assumed</h2>
+        <div class="prose">
+          <p>Every claim in the project notes is marked tested, with the measurement, or assumption.</p>
+          <ul class="dash">
+            <li>Contrast: 1,931 text samples with 0 failures after the token migration (Nov 12); 68 screen states with 0 text and 0 focus-ring failures after the Nov 19 fixes. Secondary text on gradients went from 4.31:1 to 7.18:1.</li>
+            <li>Layout: 0 px page overflow at 320, 375, 768 and 1440 px; no tap targets under 44 px (Nov 21).</li>
+            <li>Keyboard: focus stays inside dialogs, the page behind is inert, and focus returns to the control that opened them.</li>
+            <li>Not tested yet: screen readers and real phones.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ch-body">
+        <div class="phones">
+          <img src="healthstory/img/mobile-welcome.webp" width="390" height="844" alt="HealthStory welcome screen on a phone." loading="lazy">
+          <img src="healthstory/img/mobile-review.webp" width="390" height="844" alt="Review on a phone: the original document first, with a Document and Results jump bar showing 0 of 5 confirmed." loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="chapter" aria-labelledby="c9">
+      <div class="ch-head">
+        <span class="ch-num">09 · Make + Claude automation</span>
+        <h2 id="c9">AI drafts. Nothing is published without my yes.</h2>
+        <div class="prose">
+          <p>People see lab-test names they don't understand. A Make scenario fetches the public-domain MedlinePlus page for a test, Claude Haiku drafts three short sections with one supporting quote each, and code checks flag personal wording, advice and numbers. I review every sentence against the source before a card is published.</p>
+          <p class="muted">Four test runs: a personal question (“Is my TSH 6.2 bad?”) was blocked before any AI call; an approval without review was blocked; a duplicate was blocked; a broken link was recorded as an error. Three cards are published (TSH, Free T4, HbA1c), using about 90 of 1,000 monthly credits. It runs only when I click Run once, and it isn't connected to the prototype yet. Educational content only; editorial review, not clinical validation.</p>
+        </div>
+      </div>
+      <div class="ch-body">
+        <figure class="shot">
+          <button class="mat" type="button" data-full="healthstory/img/make-scenario-1800.webp" aria-label="Enlarge: Make scenario">
+            <img src="healthstory/img/make-scenario-1200.webp" srcset="healthstory/img/make-scenario-1200.webp 1200w, healthstory/img/make-scenario-1800.webp 1800w" sizes="(min-width: 1360px) 1248px, 92vw" width="1200" height="608" alt="The real Make scenario “HS · Explanation Library”: Google Sheets search, a router with five routes, an HTTP fetch, HTML to text, Anthropic Claude, JSON parsing, and Google Sheets updates. Status: on demand, inactive." loading="lazy">
+          </button>
+          <figcaption><b>The real scenario after run 4</b><span>Five routes: block, draft, publish, bounce back for review, and duplicate guard.</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="chapter" aria-labelledby="c10">
+      <div class="ch-head">
+        <span class="ch-num">10 · What's real</span>
+        <h2 id="c10">Working, simulated and planned</h2>
+      </div>
+      <div class="ch-body status-cols">
+        <div><h3>Working</h3><ul>
+          <li>Consent, file choice and the original-document preview</li>
+          <li>Review: per-row confirm, edit, undo, save lock</li>
+          <li>Timeline, document views, test history</li>
+          <li>Pause motion and reduced-motion versions</li>
+          <li>The Make + Claude explanation pipeline</li>
+        </ul></div>
+        <div><h3>Simulated</h3><ul>
+          <li>AI extraction and translation (saved outputs for synthetic test reports)</li>
+          <li>The AI Health Assistant, labeled “Scripted prototype”</li>
+          <li>PDF rendering (documents are HTML mockups)</li>
+          <li>Storage: data clears on refresh</li>
+        </ul></div>
+        <div><h3>Planned</h3><ul>
+          <li>Next.js build with live Claude extraction and assistant</li>
+          <li>A safety test set of at least 40 questions</li>
+          <li>Pilot session, then a 10-participant usability test</li>
+          <li>Scheduled automation, after my approval</li>
+        </ul></div>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="chapter" aria-labelledby="c11">
+      <div class="ch-head">
+        <span class="ch-num">11 · Challenges and learnings</span>
+        <h2 id="c11">What designing with AI taught me</h2>
+        <div class="prose">
+          <ul class="dash">
+            <li><b>AI finds evidence; I verify it.</b> Of 29 reviews the AI tools logged, only 20 held up when I opened the original sites.</li>
+            <li><b>Feedback changes the method.</b> After my tutor's review, I redid the heuristic evaluation on a live Guava workflow instead of a marketing screenshot.</li>
+            <li><b>Rules come from repeated corrections.</b> rules.md records how often each correction came up, so the AI and I build from the same standards.</li>
+            <li><b>Honesty is a design requirement.</b> “Verified” and “live” never appear unless they're true, in the product and in my own reports.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="chapter" aria-labelledby="c12">
+      <div class="ch-head">
+        <span class="ch-num">12 · Next</span>
+        <h2 id="c12">What I'd test first</h2>
+        <div class="prose">
+          <p>The riskiest assumption is technical: that an Armenian PDF's text layer holds up for search, source linking and extraction. The plan tests it before any build work, with Russian as the fallback.</p>
+          <p>Then the pilot and the usability test answer the product questions: do people with foreign records want this, is per-row confirmation worth the effort, and do they catch silent errors?</p>
+        </div>
+      </div>
+    </section>
+
+    <a class="next" href="turnbnb.html"><small>Next project</small><span>TurnBnB</span></a>
+  </div>
+</main>
+
+<footer class="contact" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <h2 id="contact-h">Let's talk about your product.</h2>
+    <p>I'm looking for full-time Product Designer roles in the U.S., remote or in Florida. Email is the fastest way to reach me.</p>
+    <div class="mail">
+      <a class="addr" href="mailto:torosyanarmanush@gmail.com">torosyanarmanush@gmail.com</a>
+      <button class="copy" type="button" data-copy="torosyanarmanush@gmail.com">Copy email</button>
+    </div>
+    <div class="links">
+      <a href="https://linkedin.com/in/armanush-torosyan" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="Armanush_Torosyan_Product_Designer_Resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+    </div>
+    <div class="foot"><span>© 2026 Armanush Torosyan</span><span>Product Designer, Florida</span></div>
+  </div>
+</footer>
+
+<dialog class="lb" aria-label="Enlarged screenshot"><button type="button">Close</button><img alt=""></dialog>
+<script src="assets/ripple.js" defer></script>
+<script src="assets/site.js" defer></script>
+</body>
+</html>
