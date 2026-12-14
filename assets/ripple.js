@@ -1,7 +1,9 @@
 /* Water ripple: one small WebGL shader, no library.
    Paints a shaded water surface on a canvas behind real HTML text.
    Pointer movement drops ripples; a slow ambient drop keeps it alive.
-   Off: reduced motion, no WebGL, or "Pause motion". Paused off-screen and in hidden tabs. */
+   Off: reduced motion, no WebGL, or "Pause motion". Paused off-screen and in hidden tabs.
+   Settles: ambient drops run for 12 s after load or the last touch, then the loop stops until the next interaction.
+   Phones and tablets (coarse pointer): canvas drawn at 0.6x resolution and 30 fps; taps make drops, scrolling doesn't. */
 (function () {
   var stage = document.querySelector('[data-ripple]');
   if (!stage) return;
@@ -17,6 +19,9 @@
   if (!gl) { canvas.remove(); return; }
 
   var MAX = 14;
+  var coarse = window.matchMedia('(pointer: coarse)').matches;
+  var SCALE = coarse ? 0.6 : 1, FPS_GAP = coarse ? 1 / 31 : 0, AMBIENT_FOR = 12;
+  var lastActive = 0, lastDraw = -1;
   var vs = 'attribute vec2 p; void main(){ gl_Position = vec4(p, 0.0, 1.0); }';
   var fs = [
     'precision mediump float;',
@@ -72,7 +77,7 @@
   function now() { return (performance.now() - start) / 1000; }
 
   function size() {
-    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5) * SCALE;
     var r = stage.getBoundingClientRect();
     w = Math.max(1, Math.round(r.width * dpr)); hgt = Math.max(1, Math.round(r.height * dpr));
     canvas.width = w; canvas.height = hgt;
@@ -90,11 +95,17 @@
     raf = 0;
     if (!running) return;
     var t = now();
-    gl.uniform1f(uT, t);
-    gl.uniform4fv(uDrops, drops);
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    // ambient: a slow drop every ~5 s so the surface reads as water
-    if (t - lastDrop > 5) drop(w / dpr * (0.55 + Math.random() * 0.35), hgt / dpr * (0.25 + Math.random() * 0.5), 0.8);
+    if (t - lastDraw >= FPS_GAP) {
+      gl.uniform1f(uT, t);
+      gl.uniform4fv(uDrops, drops);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      lastDraw = t;
+    }
+    var ambient = t - lastActive < AMBIENT_FOR;
+    // ambient: a slow drop every ~5 s so the surface reads as water, only for a while
+    if (ambient && t - lastDrop > 5) drop(w / dpr * (0.55 + Math.random() * 0.35), hgt / dpr * (0.25 + Math.random() * 0.5), 0.8);
+    // settle: once ambient time is over and the last ring has faded, stop drawing
+    if (!ambient && t - lastDrop > 7) { gl.uniform1f(uT, t); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); return; }
     raf = requestAnimationFrame(frame);
   }
   function wake() { running = !paused && visible && !document.hidden; if (running && !raf) raf = requestAnimationFrame(frame); }
@@ -103,11 +114,12 @@
   stage.addEventListener('pointermove', function (e) {
     if (paused) return;
     var r = stage.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, t = now();
-    if (Math.hypot(x - lastX, y - lastY) > 28 && t - lastMove > 0.08) { drop(x, y, 0.55); lastX = x; lastY = y; lastMove = t; }
+    if (e.pointerType === 'touch') return; // touch moves scroll the page; taps make drops
+    if (Math.hypot(x - lastX, y - lastY) > 28 && t - lastMove > 0.08) { lastActive = t; drop(x, y, 0.55); lastX = x; lastY = y; lastMove = t; }
   });
   stage.addEventListener('pointerdown', function (e) {
     if (paused) return;
-    var r = stage.getBoundingClientRect(); drop(e.clientX - r.left, e.clientY - r.top, 1.3);
+    var r = stage.getBoundingClientRect(); lastActive = now(); drop(e.clientX - r.left, e.clientY - r.top, 1.3);
   });
 
   new IntersectionObserver(function (es) { visible = es[0].isIntersecting; visible ? wake() : sleep(); }).observe(stage);

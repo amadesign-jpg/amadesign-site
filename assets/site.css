@@ -248,6 +248,14 @@ td b { font-weight: 500; }
 .next small { font-size: 15px; color: var(--gray); }
 .next span { display: block; font-size: clamp(44px, 7vw, 112px); line-height: 1; letter-spacing: -0.05em; font-weight: 520; margin-top: 12px; }
 
+/* Chapter index */
+.toc { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: clamp(32px, 4vw, 48px); padding-top: 16px; border-top: 1px solid var(--rule); }
+.toc a { min-height: 40px; display: inline-flex; align-items: center; padding: 0 14px; border: 1px solid var(--rule); border-radius: 999px; font-size: 15px; text-decoration: none; color: var(--ink); background: var(--white); }
+.toc a:hover { border-color: var(--ink); }
+.chapter { scroll-margin-top: 24px; }
+h2[id] { scroll-margin-top: 32px; }
+@media (max-width: 600px) { .toc { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--gut) * -1); padding-inline: var(--gut); scrollbar-width: none; } .toc a { flex: none; min-height: 44px; } }
+
 /* Lightbox */
 dialog.lb { padding: 0; border: 0; background: transparent; max-width: 96vw; max-height: 94vh; }
 dialog.lb::backdrop { background: rgba(26,25,24,.86); }

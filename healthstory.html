@@ -42,7 +42,7 @@
         <div><dt>Context</dt><dd>ACA AI &amp; Product Design course, 2026</dd></div>
         <div><dt>Platform</dt><dd>Responsive web app, English-first, for U.S. users</dd></div>
         <div><dt>Status</dt><dd>Interactive prototype with synthetic data; working Make + Claude automation</dd></div>
-        <div><dt>Links</dt><dd><a href="https://healthstory-4gh.pages.dev/" target="_blank" rel="noopener">Try the prototype</a></dd></div>
+        <div><dt>Links</dt><dd><a href="https://healthstory-4gh.pages.dev/" target="_blank" rel="noopener">Try the prototype</a><br><span style="color:var(--gray)">About a 9-minute read</span></dd></div>
       </dl>
     </div>
     <button class="motion-toggle" type="button" aria-pressed="false" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="3" height="10" fill="currentColor"/><rect x="7" y="1" width="3" height="10" fill="currentColor"/></svg><span>Pause motion</span></button>
@@ -66,6 +66,10 @@
       </div>
     </section>
 
+    <nav class="toc" aria-label="Chapters">
+      <a href="#c1">Origin</a><a href="#c2">Research</a><a href="#c3">Product docs</a><a href="#c4">Journey</a><a href="#c5">Trust decisions</a><a href="#c6">AI mistakes</a><a href="#c7">Design system</a><a href="#c8">Accessibility</a><a href="#c9">Automation</a><a href="#c10">What's real</a><a href="#c11">Learnings</a><a href="#c12">Next</a>
+    </nav>
+
     <!-- 01 -->
     <section class="chapter" aria-labelledby="c1">
       <div class="ch-head">
@@ -85,7 +89,7 @@
         <span class="ch-num">02 · Research</span>
         <h2 id="c2">What competitors already do, and where a gap might be</h2>
         <div class="prose">
-          <p>I ran the same research brief through Claude and ChatGPT independently, then checked their conflicts against external evidence. I audited four products on 14 criteria and tested one of them myself.</p>
+          <p>Claude and ChatGPT ran the same research brief independently; I checked their conflicts against external evidence, audited four products on 14 criteria and tested one myself.</p>
         </div>
       </div>
       <div class="ch-body">
@@ -103,9 +107,9 @@
         <div class="ch-head" style="margin-top:clamp(40px,5vw,64px)">
           <span class="ch-num">Live test of Guava</span>
           <div class="prose" style="grid-column:2">
-            <p>On the free plan, with a synthetic lab report of 10 known values, I evaluated 16 screens against Nielsen's heuristics. Upload feedback was clear, but after 38 minutes no screen showed whether extraction had run. The confusion led me to upload again, which created a duplicate record. Three heuristics scored severity 3 of 4.</p>
-            <p>That finding became a rule for HealthStory: every long process shows its stages and ends in a clear result, and one status value drives every screen.</p>
-            <p class="muted">I also verified 20 user reviews on their original sites. 9 more reviews the AI tools had logged couldn't be confirmed, so I excluded them. The research supports one narrow pattern (people value consolidating records across providers) and does not show unmet demand for HealthStory. No audited product kept an original document and its English translation together in one record; that's a search result, not proof of absence.</p>
+            <p>Using a synthetic report with 10 known values, I evaluated 16 screens against Nielsen's heuristics. Upload feedback was clear, but after 38 minutes nothing showed whether extraction had run, so I uploaded again and created a duplicate record. Three heuristics scored severity 3 of 4.</p>
+            <p><b>What it changed:</b> in HealthStory every long process shows its stages and ends in a clear result, and one status value drives every screen.</p>
+            <p class="muted">I verified 20 user reviews at the source and excluded 9 AI-logged ones that didn't hold up. They support one narrow pattern: people value consolidating records across providers. They don't show demand for HealthStory yet. No audited product kept an original and its translation together in one record, which is a search result, not proof of absence.</p>
           </div>
         </div>
       </div>
@@ -135,7 +139,7 @@
           <span class="ch-num">Scope</span>
           <div class="prose" style="grid-column:2">
             <p><b>Record-first, not chat-first.</b> HealthStory turns documents into a user-verified, source-linked timeline. The AI Health Assistant helps you understand and find that record, and its answers never become part of it.</p>
-            <p class="muted">In the prototype: lab reports in English and Armenian, the core journey, document versions, corrections, a simple assistant and a fixed critical-value message. Later: prescriptions and other reports, medication features, photo scans, accounts, more languages.</p>
+            <p class="muted">Prototype scope: English and Armenian lab reports, the core journey, document versions, corrections, a simple assistant, a fixed critical-value message. Later: prescriptions, medications, photo scans, accounts, more languages.</p>
           </div>
         </div>
       </div>
@@ -308,8 +312,12 @@
         <span class="ch-num">09 · Make + Claude automation</span>
         <h2 id="c9">AI drafts. Nothing is published without my yes.</h2>
         <div class="prose">
-          <p>People see lab-test names they don't understand. A Make scenario fetches the public-domain MedlinePlus page for a test, Claude Haiku drafts three short sections with one supporting quote each, and code checks flag personal wording, advice and numbers. I review every sentence against the source before a card is published.</p>
-          <p class="muted">Four test runs: a personal question (“Is my TSH 6.2 bad?”) was blocked before any AI call; an approval without review was blocked; a duplicate was blocked; a broken link was recorded as an error. Three cards are published (TSH, Free T4, HbA1c), using about 90 of 1,000 monthly credits. It runs only when I click Run once, and it isn't connected to the prototype yet. Educational content only; editorial review, not clinical validation.</p>
+          <p>To explain unfamiliar lab tests, a Make scenario fetches the public-domain MedlinePlus page, Claude Haiku drafts three short sections with a supporting quote each, and code flags personal wording, advice and numbers. I check every sentence against the source before a card is published.</p>
+          <ul class="dash">
+            <li>4 test runs: a personal question (“Is my TSH 6.2 bad?”) blocked before any AI call; an unreviewed approval, a duplicate and a broken link all caught.</li>
+            <li>3 cards published (TSH, Free T4, HbA1c), about 90 of 1,000 monthly credits used.</li>
+            <li class="muted">Runs only when I click Run once; not connected to the prototype yet. Educational content only, editorially reviewed, not clinically validated.</li>
+          </ul>
         </div>
       </div>
       <div class="ch-body">
