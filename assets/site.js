@@ -33,11 +33,12 @@
   var dlg = document.querySelector('dialog.lb');
   if (dlg) {
     var big = dlg.querySelector('img');
-    document.querySelectorAll('button.mat').forEach(function (b) {
+    document.querySelectorAll('button.mat, button.phone, button.browser').forEach(function (b) {
       b.addEventListener('click', function () {
         var i = b.querySelector('img');
         big.src = b.getAttribute('data-full') || i.currentSrc || i.src; big.alt = i.alt;
-        dlg.showModal();
+        dlg.classList.toggle('tall', i.naturalHeight / Math.max(1, i.naturalWidth) > 1.6);
+        dlg.showModal(); dlg.scrollTop = 0;
       });
     });
     dlg.querySelector('button').addEventListener('click', function () { dlg.close(); });

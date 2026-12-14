@@ -19,7 +19,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<nav class="concepts" aria-label="Hero concepts (preview only)"><a href="healthstory-a.html" aria-current="page">Concept A · Minimal editorial</a><a href="healthstory-b.html">Concept B · Immersive water</a></nav>
+
 <header class="top">
   <div class="wrap">
     <a class="brand" href="index.html">Armanush Torosyan <small>Product Designer</small></a>
@@ -33,7 +33,7 @@
 </header>
 
 <main id="main">
-  <section class="cs-cover cover-a ripple-stage" data-ripple aria-labelledby="cs-h">
+  <section class="cs-cover hs-cover ripple-stage" data-ripple aria-labelledby="cs-h">
     <div class="wrap">
       <a class="back" href="index.html#work">Back to work</a>
       <div class="intro">
@@ -43,29 +43,35 @@
           <p class="tagline">Your health story, across borders.</p>
         </div>
         <div>
-          <p class="cover-desc">An AI-assisted healthcare product concept that helps people translate, understand and organize medical records from different countries, while staying in control of what's saved.</p>
+          <p class="cover-desc">An AI-assisted healthcare product concept that helps people <b>translate, understand and organize medical records from different countries</b>, while staying in control of what's saved.</p>
           <div class="btns">
             <a class="btn btn-dark" href="https://healthstory-4gh.pages.dev/" target="_blank" rel="noopener">Try the prototype</a>
             <a class="btn btn-line" href="#c7">See the review design</a>
           </div>
         </div>
       </div>
+    </div>
+    <div class="showcase">
       <div class="hs-comp">
         <figure class="scr s-welcome"><img src="healthstory/img/welcome-1200.webp" width="1200" height="750" alt="HealthStory welcome screen: Your health record, checked by you, over calm water rings."></figure>
         <figure class="scr s-timeline"><img src="healthstory/img/timeline-1200.webp" width="1200" height="750" alt="HealthStory timeline: Your Lab Report from Sample Laboratory, translated from Armenian, with five confirmed result tiles."></figure>
         <figure class="scr s-review phone-scr"><img src="healthstory/img/mobile-review-crop.webp" width="780" height="1100" alt="Review your results on a phone: the original Armenian report first, 0 of 5 results confirmed."></figure>
       </div>
-      <div class="hs-comp-m">
+      <div class="hs-fan">
         <figure class="scr s-welcome phone-scr"><img src="healthstory/img/mobile-welcome.webp" width="390" height="844" alt="HealthStory welcome screen: Your health record, checked by you, over calm water rings."></figure>
         <figure class="scr s-timeline phone-scr"><img src="healthstory/img/mobile-timeline.webp" width="390" height="844" alt="HealthStory timeline: Your Lab Report from Sample Laboratory, translated from Armenian, with five confirmed result tiles."></figure>
+        <figure class="scr s-review phone-scr"><img src="healthstory/img/mobile-review.webp" width="390" height="844" alt="Review your results on a phone: the original Armenian report first, 0 of 5 results confirmed."></figure>
       </div>
-      <dl class="facts cover-facts">
-        <div><dt>Role</dt><dd>Product designer, solo: research, spec, design system, prototype, automation</dd></div>
-        <div><dt>Context</dt><dd>ACA AI &amp; Product Design course, 2026</dd></div>
-        <div><dt>Platform</dt><dd>Responsive web app, English-first, for U.S. users</dd></div>
-        <div><dt>Status</dt><dd>Interactive prototype with synthetic data; working Make + Claude automation</dd></div>
-        <div><dt>Read time</dt><dd>About 8 minutes</dd></div>
-      </dl>
+      <p class="disclosure"><span><b>Screens from the interactive prototype.</b> Synthetic data only; every test document is marked <span class="mark">SYNTHETIC — NOT A REAL PATIENT</span></span><a href="https://healthstory-4gh.pages.dev/" target="_blank" rel="noopener">Try the prototype</a></p>
+    </div>
+    <div class="wrap">
+      <div class="glance">
+        <div><h2>Problem</h2><p>Medical records are scattered across providers, countries and languages, and hard to find before a new doctor's visit.</p></div>
+        <div><h2>My role</h2><p>Solo product designer: research, product spec, design system, prototype and a Make + Claude automation.</p></div>
+        <div><h2>Product</h2><p>A record-first web app. AI reads and translates a lab report; you confirm each result before it joins your timeline.</p></div>
+        <div><h2>Key decisions</h2><p>No “confirm all.” The original, the AI translation and your corrections stay separate. Lab status shown as printed.</p></div>
+      </div>
+      <p class="meta-line"><span><b>Context</b> ACA AI &amp; Product Design course, 2026</span><span><b>Platform</b> Responsive web, English-first, U.S.</span><span><b>Status</b> Interactive prototype; working automation</span><span><b>Read</b> About 8 minutes</span></p>
     </div>
     <button class="motion-toggle" type="button" aria-pressed="false" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="3" height="10" fill="currentColor"/><rect x="7" y="1" width="3" height="10" fill="currentColor"/></svg><span>Pause motion</span></button>
   </section>
