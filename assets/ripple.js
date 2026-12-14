@@ -49,7 +49,7 @@
     '  vec3 L = normalize(vec3(-0.45, -0.6, 0.65));',
     '  float diff = dot(n, L) - dot(vec3(0.0,0.0,1.0), L);',
     '  float spec = pow(max(dot(reflect(-L, n), vec3(0.0,0.0,1.0)), 0.0), 40.0) - pow(max(dot(reflect(-L, vec3(0.0,0.0,1.0)), vec3(0.0,0.0,1.0)), 0.0), 40.0);',
-    '  vec3 col = base + diff * 0.10 + max(spec, 0.0) * 0.06;',
+    '  vec3 col = base + diff * 0.13 + max(spec, 0.0) * 0.08;',
     '  gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);',
     '}'
   ].join('\n');
