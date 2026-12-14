@@ -1,4 +1,10 @@
 (function () {
+  // Label table cells for the stacked phone layout
+  document.querySelectorAll('table').forEach(function (tb) {
+    var hs = [].map.call(tb.querySelectorAll('thead th'), function (th) { return th.textContent; });
+    tb.querySelectorAll('tbody tr').forEach(function (tr) { [].forEach.call(tr.children, function (td, i) { if (hs[i]) td.setAttribute('data-l', hs[i]); }); });
+  });
+
   // Copy email
   document.querySelectorAll('[data-copy]').forEach(function (b) {
     b.addEventListener('click', function () {
